@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>6 nimmt Punkteblock</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#ffd324"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="6 nimmt"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@font-face{font-family:"Bowlby One";src:url(titel.woff2)}@font-face{font-family:Nunito;font-weight:600;src:url(text600.woff2)}@font-face{font-family:Nunito;font-weight:800;src:url(text800.woff2)}
+:root{--lila:#4a1d80;--tief:#2f0f57;--gelb:#ffd324;--rot:#e3242b;--papier:#fffaf0;--ink:#2a1245;--tuerkis:#12a5a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--lila);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:24px}p{margin:0}
+.in{max-width:920px;margin:auto;padding-inline:max(4vw,16px)}
+.zack{height:18px;background:conic-gradient(from -45deg at bottom,#0000,var(--z) 1deg 89deg,#0000 90deg) 50% 0/36px 18px repeat-x;margin-top:-1px;position:relative}
+button{font:800 16px Nunito,system-ui,sans-serif;min-height:46px;padding:8px 20px;border:0;border-radius:10px;cursor:pointer;background:var(--tief);color:#fff}
+button.go{background:var(--rot)}button.still{background:#0000;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--tuerkis);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ox" viewBox="0 0 100 80"><path d="M30 26C14 28 5 18 6 3c8 9 17 11 29 11h30c12 0 21-2 29-11 1 15-8 25-24 23 8 3 14 4 20 3-3 9-11 12-19 10-1 13-5 20-7 25-3 9-9 13-14 13s-11-4-14-13c-2-5-6-12-7-25-8 2-16-1-19-10 6 1 12 0 20-3z"/></symbol></svg>
+
+<style>
+header{background:var(--gelb);overflow:hidden}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:8px;padding-top:24px}
+header h1{font-size:clamp(32px,5.6vw,50px)}
+header p{margin-top:10px;max-width:24em}
+header div div{align-self:center;padding-bottom:22px}
+header svg{display:block;width:100%;max-height:250px}
+@media(max-width:700px){header div div{display:contents}header h1{grid-column:1/-1;font-size:clamp(27px,8vw,44px)}header p{align-self:center;padding-bottom:20px}}
+</style>
+<header><div class="in">
+<div><h1>6 nimmt Punkteblock</h1><p>Wer zuerst 66 Hornochsen hat, beendet das Spiel. Die wenigsten gewinnen.</p></div>
+<svg viewBox="0 0 400 250" role="img" aria-label="Ein verdutzter Ochse schaut über die Zickzackkante">
+<path d="M0 250 0 190 40 150 80 190 120 150 160 190 200 150 240 190 280 150 320 190 360 150 400 190V250z" fill="#f5a800"/>
+<path d="M132 92C70 100 28 66 34 8c26 34 62 42 108 42z" fill="#fffaf0"/><path d="M34 8c-6 58 36 92 98 84l2-12C84 84 46 62 34 8z" fill="#dcc9a6"/>
+<path d="M268 92c62 8 104-26 98-84-26 34-62 42-108 42z" fill="#fffaf0"/><path d="M366 8c6 58-36 92-98 84l-2-12c50 4 88-18 100-72z" fill="#dcc9a6"/>
+<path d="M128 100c-34-6-62 2-76 26 28 18 58 16 84-4z" fill="#6b2fb0"/><path d="M272 100c34-6 62 2 76 26-28 18-58 16-84-4z" fill="#4a1d80"/>
+<path d="M200 36c-54 0-82 28-80 74 2 50 22 70 24 140h112c2-70 22-90 24-140 2-46-26-74-80-74z" fill="#6b2fb0"/>
+<path d="M228 39c34 9 54 33 52 71-2 50-22 70-24 140h-34c22-60 30-150 6-211z" fill="#4a1d80"/>
+<path d="M156 46l10-32 16 20 16-30 16 30 18-20 10 34-20 22-14-14-12 20-14-20-12 14z" fill="#2f0f57"/>
+<circle cx="168" cy="110" r="25" fill="#fff"/><circle cx="232" cy="106" r="29" fill="#fff"/><circle cx="176" cy="116" r="9" fill="#2a1245"/><circle cx="222" cy="114" r="9" fill="#2a1245"/>
+<path d="M140 78l42-4M214 64l46 8" stroke="#2f0f57" stroke-width="9" stroke-linecap="round"/>
+<path d="M200 156c-46 0-72 22-72 56 0 20 8 32 18 38h108c10-6 18-18 18-38 0-34-26-56-72-56z" fill="#ffb9a3"/>
+<path d="M236 163c22 9 36 25 36 49 0 20-8 32-18 38h-30c26-20 30-60 12-87z" fill="#f0937c"/>
+<ellipse cx="172" cy="196" rx="11" ry="14" fill="#2a1245"/><ellipse cx="228" cy="196" rx="11" ry="14" fill="#2a1245"/>
+<path d="M172 232q14-10 28 0t28 0" fill="none" stroke="#2a1245" stroke-width="6" stroke-linecap="round"/>
+</svg></div></header>
+<div class="zack" style="--z:var(--gelb)"></div>
+
+<style>
+main{padding-block:22px 40px}
+.karte{background:var(--papier);border-radius:18px;padding:clamp(16px,3vw,28px);box-shadow:0 8px 0 var(--tief)}
+.kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.lauf{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3.4em;align-items:center;gap:10px;margin-top:14px;font-weight:800}
+.bahn{height:36px;border-radius:8px;background:#eadff5;padding-right:42px}
+.balken{height:36px;position:relative;border-radius:8px;transition:width .5s;background:linear-gradient(135deg,#0002 25%,#0000 25%) 0 0/18px 36px,linear-gradient(225deg,#0002 25%,#0000 25%) 0 0/18px 36px,var(--f)}
+.balken svg{position:absolute;right:-42px;top:-1px;width:46px;height:38px;fill:var(--f);stroke:var(--ink);stroke-width:4}
+.lauf .num{font-size:24px;text-align:right}
+.ziel{text-align:right;padding-right:calc(3.4em + 20px);font-size:14px;margin-top:4px}
+#ende{background:var(--gelb);border-radius:12px;padding:16px;margin-top:18px}
+#ende b{display:block;font:400 24px/1.1 "Bowlby One",Impact,sans-serif;margin-bottom:4px}
+form{margin-top:24px;border-top:3px solid var(--ink);padding-top:18px}
+.felder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+label{font-weight:800;font-size:15px}
+input{display:block;width:100%;height:60px;margin-top:4px;text-align:center;font:400 24px "Bowlby One",Impact,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:10px}
+.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}.zwei input{font-size:18px}label span{display:block;overflow:hidden;text-overflow:ellipsis}.lauf>span:first-child,th{overflow:hidden;text-overflow:ellipsis}
+.tasten{display:flex;flex-wrap:wrap;gap:10px}
+#info{min-height:1.5em;margin-top:8px;color:#b3141a}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;margin-top:12px}
+th,td{padding:6px 2px;text-align:center;font-size:15px}th{font-size:14px;font-weight:800}
+td{border-top:2px solid #2a124522}td:first-child,th:first-child{text-align:left}
+td button{min-height:44px;padding:4px 8px;font-size:14px;background:#2a124514;color:inherit;width:100%}
+td.top{font-weight:800}td.top span{background:var(--gelb);color:var(--ink);border-radius:8px;padding:5px 9px}
+#runden{margin-top:24px}
+</style>
+<main class="in"><form id="namen" class="karte" hidden novalidate style="margin:0 0 24px;border:0">
+<h2>Wer spielt mit?</h2><div class="felder zwei"><label for="n0">Name 1<input id="n0" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n1">Name 2<input id="n1" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n2">Name 3<input id="n2" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n3">Name 4<input id="n3" maxlength="12" autocomplete="off" autocapitalize="words"></label></div>
+<button class="go">Namen speichern</button><p id="ninfo" role="alert" style="margin-top:8px;color:#b3141a"></p></form>
+<section class="karte" id="block">
+<div class="kopf"><h2 id="titel">Neues Spiel</h2><button id="neu" class="still" type="button">Neues Spiel</button></div>
+<div id="rennen"></div><p class="ziel">Schluss bei 66</p>
+<div id="ende" hidden role="status"></div>
+<form id="form" novalidate>
+<h2 id="ftitel">Runde 1 eintragen</h2>
+<div class="felder">
+<label for="p0"><span>Spieler 1</span><input id="p0" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+<label for="p1"><span>Spieler 2</span><input id="p1" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+<label for="p2"><span>Spieler 3</span><input id="p2" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+<label for="p3"><span>Spieler 4</span><input id="p3" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+</div>
+<div class="tasten"><button class="go" id="ok">Runde eintragen</button><button id="weg" type="button" class="still" hidden>Runde löschen</button><button id="ab" type="button" class="still" hidden>Abbrechen</button></div>
+</form>
+<p id="info" role="alert"></p>
+<div id="runden" hidden><h2>Alle Runden</h2><table><thead></thead><tbody></tbody></table>
+<p style="font-size:14px;margin:10px 0">Zum Ändern auf die Runde tippen.</p><button id="spielweg" type="button" class="still">Spiel löschen</button></div>
+</section></main>
+
+<style>
+footer{background:var(--tuerkis);color:#06282f;padding-block:24px 48px}
+footer .zack{margin:0}
+.bunt{display:flex;gap:10px;margin-bottom:18px}.bunt svg{width:clamp(38px,9vw,60px);height:auto;stroke:#06282f;stroke-width:4}
+.siege{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 20px}
+.siege .num{font-size:44px;display:block}
+footer td{border-color:#06282f44}footer td button{background:#ffffff55}
+</style>
+<div style="background:var(--tuerkis)"><div class="zack" style="--z:var(--lila)"></div></div>
+<footer><div class="in"><div class="bunt" id="bunt" aria-hidden="true"></div>
+<h2>Gewonnene Spiele</h2><div class="siege" id="siege"></div>
+<h2>Alle Spiele</h2><p id="leer">Jedes Spiel erscheint hier ab der ersten Runde und bleibt stehen.</p><p id="tipp" hidden>Auf das Datum tippen, um ein Spiel mit allen Runden zu öffnen. Offene Spiele könnt ihr so weiterspielen.</p>
+<table id="alt" hidden><thead></thead><tbody></tbody></table><p style="margin-top:28px"><button type="button" class="still" id="nneu">Namen ändern</button></p></div></footer>
+
+<script>
+{
+const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},NK='6nimmt-namen',SK='6nimmt-spiele';
+const rein=t=>String(t??'').replace(/[<>&"']/g,'').trim().slice(0,12);
+let N=lies(NK,[]);const da=Array.isArray(N)&&N.length===4&&N.every(rein);N=da?N.map(rein):['Spieler 1','Spieler 2','Spieler 3','Spieler 4'];
+const F=['#e3242b','#2d7be0','#ffb800','#12a5a0'],ENDE=66;
+navigator.storage?.persist?.().catch(()=>{});
+const $=i=>document.getElementById(i),P=[0,1,2,3],ox='<svg aria-hidden="true" viewBox="0 0 100 80"><use href="#ox"/></svg>';
+let games=lies(SK,{}),cur=null,edit=-1,bereit=true,busy=false,arm=null;
+const z=v=>Number.isFinite(+v)?Math.max(0,Math.trunc(+v)):0;
+const runden=g=>Array.isArray(g?.runden)?g.runden.map(r=>P.map(i=>z(r?.p?.[i]))):[];
+const summe=g=>P.map(i=>runden(g).reduce((a,r)=>a+r[i],0));
+const fertig=g=>Math.max(...summe(g))>=ENDE;
+const sieger=s=>P.filter(i=>s[i]===Math.min(...s));
+const und=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a.at(-1);
+const liste=()=>Object.entries(games).sort((a,b)=>z(b[1].at)-z(a[1].at));
+const tag=g=>new Date(z(g.at)).toLocaleDateString('de-DE',{day:'numeric',month:'numeric',year:'2-digit'});
+const aktiv=()=>{if(cur==='neu')return null;if(cur&&games[cur])return cur;const l=liste();return (l.find(e=>!fertig(e[1]))||l[0]||[null])[0]};
+const kopf=t=>'<tr><th>'+t+'</th>'+N.map(n=>'<th>'+n+'</th>').join('')+'</tr>';
+$('bunt').innerHTML=['#2d7be0','#ffd324','#3fae49','#e3242b','#1a1a1a','#ffffff'].map(c=>ox.replace('<svg','<svg fill="'+c+'"')).join('');
+$('rennen').innerHTML=N.map((n,i)=>`<div class="lauf"><span>${n}</span><div class="bahn"><div class="balken" style="--f:${F[i]};width:0">${ox}</div></div><span class="num">0</span></div>`).join('');
+
+function zeig(){
+  const id=aktiv(),g=games[id],r=runden(g),s=summe(g),aus=!!g&&fertig(g),max=Math.max(ENDE,...s);
+  if(edit>=r.length)edit=-1;
+  $('titel').textContent=g?'Spiel vom '+tag(g):'Neues Spiel';
+  $('neu').hidden=!g;
+  document.querySelectorAll('.lauf').forEach((e,i)=>{e.querySelector('.balken').style.width=s[i]/max*100+'%';e.querySelector('.num').textContent=s[i]});
+  $('ende').hidden=!aus;
+  if(aus){const w=sieger(s),l=P.filter(i=>s[i]>=ENDE);
+    $('ende').innerHTML='<b>'+und(w.map(i=>N[i]))+(w.length>1?' gewinnen':' gewinnt')+' mit '+s[w[0]]+'</b>'+und(l.map(i=>N[i]))+(l.length>1?' haben':' hat')+' die 66 erreicht.'}
+  $('form').hidden=aus&&edit<0;
+  $('ftitel').textContent=edit<0?'Runde '+(r.length+1)+' eintragen':'Runde '+(edit+1)+' ändern';
+  $('ok').textContent=edit<0?'Runde eintragen':'Änderung speichern';
+  $('ok').disabled=!bereit||busy;
+  $('weg').hidden=$('ab').hidden=edit<0;
+  $('runden').hidden=!r.length;
+  $('runden').querySelector('thead').innerHTML=kopf('Runde');
+  $('runden').querySelector('tbody').innerHTML=r.map((x,i)=>`<tr><td><button type="button" data-r="${i}" aria-label="Runde ${i+1} ändern">${i+1}</button></td>${x.map(v=>'<td>'+v+'</td>').join('')}</tr>`).join('');
+  const f=liste().filter(e=>fertig(e[1])),w=[0,0,0,0];
+  f.forEach(e=>sieger(summe(e[1])).forEach(i=>w[i]++));
+  $('siege').innerHTML=N.map((n,i)=>'<div><span class="num">'+w[i]+'</span>'+n+'</div>').join('');
+  const alle=liste();$('leer').hidden=!!alle.length;$('alt').hidden=$('tipp').hidden=!alle.length;
+  $('alt').tHead.innerHTML=kopf('Datum');
+  $('alt').tBodies[0].innerHTML='';
+  alle.forEach(([k,g])=>{const s=summe(g),q=fertig(g)?sieger(s):[],tr=document.createElement('tr');
+    tr.innerHTML='<td><button type="button">'+tag(g)+(fertig(g)?'':'<br>offen')+'</button></td>'+s.map((v,i)=>'<td'+(q.includes(i)?' class="top"':'')+'><span>'+v+'</span></td>').join('');
+    tr.querySelector('button').onclick=()=>{cur=k;leeren();zeig();$('titel').scrollIntoView({block:'center'})};
+    $('alt').tBodies[0].append(tr)});
+}
+function leeren(){edit=-1;P.forEach(i=>$('p'+i).value='');$('info').textContent='';entsch()}
+function entsch(){if(arm){clearTimeout(arm.t);arm.b.textContent=arm.x;arm=null}}
+function sicher(b,tu){if(arm?.b===b){entsch();tu();return}entsch();arm={b,x:b.textContent,t:setTimeout(entsch,4000)};b.textContent='Wirklich löschen?'}
+async function speichern(id,g){
+  if(busy||!bereit)return false;
+  busy=true;zeig();let gut=true;
+  const n={...lies(SK,games)};if(g)n[id]=g;else delete n[id];
+  try{localStorage.setItem(SK,JSON.stringify(n));games=n}catch(e){gut=false}
+  busy=false;zeig();
+  if(!gut)$('info').textContent='Das Speichern hat nicht geklappt. Bitte noch einmal versuchen.';
+  return gut;
+}
+const packen=(g,r)=>({at:g?z(g.at):Date.now(),runden:r.map(p=>({p}))});
+$('form').onsubmit=async e=>{e.preventDefault();
+  const v=P.map(i=>$('p'+i).value.trim()),x=v.findIndex(t=>!/^\d+$/.test(t));
+  if(x>=0){$('info').textContent='Bei '+N[x]+' fehlt eine Zahl. Ohne Hornochsen bitte 0 eintragen.';$('p'+x).focus();return}
+  const alt=aktiv(),id=alt||Date.now().toString(36)+Math.random().toString(36).slice(2,6),g=games[alt],r=runden(g);
+  if(edit<0)r.push(v.map(Number));else r[edit]=v.map(Number);
+  if(await speichern(id,packen(g,r))){cur=id;leeren();zeig()}
+};
+$('neu').onclick=()=>{cur='neu';leeren();zeig();$('p0').focus()};
+$('ab').onclick=()=>{leeren();zeig()};
+$('weg').onclick=()=>sicher($('weg'),async()=>{const id=aktiv(),g=games[id],r=runden(g);r.splice(edit,1);if(await speichern(id,r.length?packen(g,r):null)){leeren();zeig()}});
+$('spielweg').onclick=()=>sicher($('spielweg'),async()=>{if(await speichern(aktiv(),null)){cur=null;leeren();zeig()}});
+$('runden').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;leeren();edit=+b.dataset.r;runden(games[aktiv()])[edit].forEach((v,i)=>$('p'+i).value=v);zeig();$('p0').focus()};
+
+P.forEach(i=>document.querySelector('label[for=p'+i+'] span').textContent=N[i]);
+const fragen=()=>{$('namen').hidden=false;$('block').hidden=true;if(da)P.forEach(i=>$('n'+i).value=N[i]);$('namen').scrollIntoView({block:'center'})};
+$('nneu').onclick=fragen;if(!da)fragen();
+$('namen').onsubmit=e=>{e.preventDefault();const v=P.map(i=>rein($('n'+i).value)),x=v.findIndex(t=>!t);
+  if(x>=0){$('ninfo').textContent='Name '+(x+1)+' fehlt noch.';$('n'+x).focus();return}
+  try{localStorage.setItem(NK,JSON.stringify(v));location.reload()}catch(e){$('ninfo').textContent='Dieser Browser erlaubt kein Speichern.'}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy){games=lies(SK,games);zeig()}});
+zeig();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
