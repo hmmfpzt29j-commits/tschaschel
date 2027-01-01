@@ -1,4 +1,4 @@
-const V='6nimmt-3',L=['./','manifest.webmanifest','icon-192.png','titel.woff2','text600.woff2','text800.woff2'];
+const V='6nimmt-4',L=['./','manifest.webmanifest','icon-192.png','titel.woff2','text600.woff2','text800.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(L)));self.skipWaiting()});
 // Nur eigene alte Speicher löschen: Tschaschel liegt auf derselben Adresse.
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('6nimmt-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

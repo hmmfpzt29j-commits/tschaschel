@@ -37,12 +37,12 @@ header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-
 header h1{font-size:clamp(32px,5.6vw,50px)}
 header p{margin-top:10px;max-width:24em}
 header div div{align-self:center;padding-bottom:22px}
-.zur{grid-column:1/-1;justify-self:start;color:var(--ink);font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center;margin:-10px 0 -8px}
+header .leiste{display:flex!important;grid-column:1/-1;align-self:start;justify-content:space-between;align-items:center;padding:0;margin:-10px 0 4px}.zur{color:var(--ink);font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center}.leiste button{min-height:44px;padding:6px 16px;color:#fff;background:var(--tief)}
 header svg{display:block;width:100%;max-height:250px}
 @media(max-width:700px){header div div{display:contents}header h1{grid-column:1/-1;font-size:clamp(27px,8vw,44px)}header p{align-self:center;padding-bottom:20px}}
 </style>
 <header class="spielt"><div class="in">
-<a href="#" class="zur">‹ Spielauswahl</a>
+<div class="leiste"><a href="#" class="zur">‹ Spielauswahl</a><button type="button" id="rauf">Spielregeln</button></div>
 <div class="n6"><h1>6 nimmt Punkteblock</h1><p>Wer zuerst 66 Hornochsen hat, beendet das Spiel. Die wenigsten gewinnen.</p></div>
 <div class="f7"><h1>Flip 7 Punkteblock</h1><p>Wer 200 Punkte erreicht, beendet das Spiel. Die meisten gewinnen.</p></div>
 <svg class="n6" viewBox="0 0 400 250" role="img" aria-label="Ein verdutzter Ochse schaut über die Zickzackkante">
@@ -110,30 +110,34 @@ input{display:block;width:100%;height:60px;margin-top:4px;text-align:center;font
 .raum{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0}#qr svg{display:block;width:100%;height:auto;background:#fff;border-radius:8px}#rcode{font-size:30px}
 #gstatus{background:var(--hell);border-radius:10px;padding:10px 14px;margin-top:14px}#gstatus button{min-height:44px;margin-left:8px}
 input.fern{border-color:var(--tuerkis);background:var(--fern)}input{transition:background .4s}#alt2 table{margin-top:24px}
-.tasten{display:flex;flex-wrap:wrap;gap:10px}
+.kopf .tasten button{padding-inline:14px}.tasten{display:flex;flex-wrap:wrap;gap:10px}
 #info{min-height:1.5em;margin-top:8px;color:#b3141a}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;margin-top:12px}
 th,td{padding:6px 2px;text-align:center;font-size:15px}th{font-size:14px;font-weight:800}
 td{border-top:2px solid #2a124522}td:first-child,th:first-child{text-align:left}
 td button{min-height:44px;padding:4px 8px;font-size:14px;background:#2a124514;color:inherit;width:100%}
 td.top{font-weight:800}td.top span{background:var(--gelb);color:var(--ink);border-radius:8px;padding:5px 9px}
+[data-viele] #felder,[data-viele] .siege{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.viele th{font-size:11.5px}.viele td{font-size:14px}.viele td button{font-size:12px;padding:4px 2px}.viele td.top span{padding:5px}}
 #runden{margin-top:24px}#regel{background:var(--hell);border-radius:10px;padding:12px 14px;font-size:15px}
 </style>
 <main class="in spielt"><form id="namen" class="karte" hidden novalidate style="margin:0 0 24px;border:0">
-<h2>Wer spielt mit?</h2><div class="felder zwei"><label for="n0">Name 1<input id="n0" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n1">Name 2<input id="n1" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n2">Name 3<input id="n2" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n3">Name 4<input id="n3" maxlength="12" autocomplete="off" autocapitalize="words"></label></div>
-<p style="margin-bottom:12px">Andere Mitspieler? Dann vorher auf „Neues Spiel“ tippen. Fertige Spiele behalten ihre Namen.</p><button class="go">Namen speichern</button><p id="ninfo" role="alert" style="margin-top:8px;color:#b3141a"></p></form>
+<h2>Wer spielt mit?</h2><div class="felder zwei"><label for="n0">Name 1<input id="n0" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n1">Name 2<input id="n1" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n2">Name 3<input id="n2" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n3">Name 4<input id="n3" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n4">Name 5<input id="n4" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n5">Name 6<input id="n5" maxlength="12" autocomplete="off" autocapitalize="words"></label></div>
+<p style="margin-bottom:12px">2 bis 6 Spieler, leere Felder spielen nicht mit. Andere Mitspieler? Dann vorher auf „Neues Spiel“ tippen, denn die Namen gelten sofort für das offene Spiel. Fertige Spiele behalten ihre.</p><button class="go">Namen speichern</button><p id="ninfo" role="alert" style="margin-top:8px;color:#b3141a"></p></form>
 <section class="karte" id="block">
-<div class="kopf"><h2 id="titel">Neues Spiel</h2><button id="neu" class="still" type="button">Neues Spiel</button></div>
+<div class="kopf"><h2 id="titel">Neues Spiel</h2><div class="tasten"><button id="neu" class="still" type="button">Neues Spiel</button><button type="button" class="still" id="nneu">Spieler ändern</button></div></div>
 <p id="gstatus" role="status" hidden></p>
 <div id="rennen"></div><p class="ziel" id="ziel"></p>
 <div id="ende" hidden role="status"></div>
 <form id="form" novalidate>
 <h2 id="ftitel">Runde 1 eintragen</h2>
-<div class="felder">
+<div class="felder" id="felder">
 <label for="p0"><span>Spieler 1</span><input id="p0" inputmode="numeric" maxlength="3" autocomplete="off"></label>
 <label for="p1"><span>Spieler 2</span><input id="p1" inputmode="numeric" maxlength="3" autocomplete="off"></label>
 <label for="p2"><span>Spieler 3</span><input id="p2" inputmode="numeric" maxlength="3" autocomplete="off"></label>
 <label for="p3"><span>Spieler 4</span><input id="p3" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+<label for="p4"><span>Spieler 5</span><input id="p4" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+<label for="p5"><span>Spieler 6</span><input id="p5" inputmode="numeric" maxlength="3" autocomplete="off"></label>
 </div>
 <div class="tasten"><button class="go" id="ok">Runde eintragen</button><button id="weg" type="button" class="still" hidden>Runde löschen</button><button id="ab" type="button" class="still" hidden>Abbrechen</button></div>
 </form>
@@ -162,26 +166,49 @@ footer td{border-color:#06282f44}footer td button{background:#ffffff55}
 <footer class="spielt"><div class="in"><div class="bunt" id="bunt" aria-hidden="true"></div>
 <h2>Gewonnene Spiele</h2><div class="siege" id="siege"></div>
 <h2>Alle Spiele</h2><p id="leer">Jedes Spiel erscheint hier ab der ersten Runde und bleibt stehen.</p><p id="tipp" hidden>Auf das Datum tippen, um ein Spiel mit allen Runden zu öffnen. Offene Spiele könnt ihr so weiterspielen.</p>
-<div id="alt"></div><p style="margin-top:28px"><button type="button" class="still" id="nneu">Namen ändern</button></p></div></footer>
+<div id="alt"></div></div></footer>
+
+<style>
+dialog{border:0;padding:0;width:min(620px,calc(100vw - 24px));max-height:86dvh;border-radius:18px;background:var(--papier);color:var(--ink);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#000a}
+.rk{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--gelb);padding:12px 18px}.rt{padding:4px 18px 22px}
+.rt h3{font-size:18px;font-weight:800;margin:18px 0 4px}.rt ul,.rt ol{margin:0;padding-left:1.3em}.rt li{margin:4px 0}.rt a{color:inherit;font-weight:800}.rt dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:6px 0 0}.rt dt{font-weight:800}.rt dd{margin:0}
+</style>
+<dialog id="regeln" aria-labelledby="rh"><div class="rk"><h2 id="rh">Spielregeln</h2><button type="button" id="rzu">Schließen</button></div>
+<div class="rt n6">
+<h3>Ziel</h3><p>Möglichst wenige Hornochsen kassieren.</p>
+<h3>Vorbereitung</h3><ul><li>Jeder bekommt 10 Karten.</li><li>4 Karten kommen offen untereinander auf den Tisch. Jede beginnt eine Reihe.</li></ul>
+<h3>So läuft eine Runde</h3><ol><li>Alle wählen verdeckt eine Karte und decken gleichzeitig auf.</li><li>Die niedrigste Karte wird zuerst angelegt, dann die nächsthöhere und so weiter.</li><li>Eine Karte kommt immer an die Reihe, deren letzte Karte niedriger ist und am nächsten dran liegt.</li><li>Das geht so weiter, bis alle 10 Handkarten gespielt sind.</li></ol>
+<h3>Wann du Karten nimmst</h3><ul><li><b>Sechste Karte:</b> Wäre deine Karte die sechste in der Reihe, nimmst du die fünf anderen. Deine Karte beginnt die Reihe neu.</li><li><b>Zu niedrig:</b> Passt deine Karte an keine Reihe, nimmst du eine Reihe deiner Wahl. Deine Karte beginnt sie neu.</li></ul><p>Genommene Karten kommen auf deinen Stapel, nicht auf die Hand.</p>
+<h3>Hornochsen pro Karte</h3><dl><dt>55</dt><dd>7 Hornochsen</dd><dt>11, 22, 33 …</dt><dd>5 Hornochsen</dd><dt>10, 20, 30 …</dt><dd>3 Hornochsen</dd><dt>5, 15, 25 …</dt><dd>2 Hornochsen</dd><dt>Alle anderen</dt><dd>1 Hornochse</dd></dl>
+<h3>Ende</h3><p>Nach jeder Runde tragt ihr eure Hornochsen ein. Hat jemand 66 erreicht, ist Schluss. Wer dann die wenigsten hat, gewinnt.</p>
+<p style="margin-top:18px"><a href="https://kramer-spiele.hier-im-netz.de/spielregeln/6nimmt_Regel.pdf" target="_blank" rel="noopener">Originalanleitung vom Spieleautor (PDF)</a></p></div>
+<div class="rt f7">
+<h3>Ziel</h3><p>Als Erster 200 Punkte sammeln, ohne dich zu verzocken.</p>
+<h3>So läuft eine Runde</h3><ol><li>Jeder bekommt reihum eine offene Karte.</li><li>Danach entscheidest du, wenn du dran bist: noch eine Karte oder aussteigen und die Punkte sichern.</li><li>Bekommst du eine Zahl, die schon vor dir liegt, hast du dich verzockt. Du bist raus und bekommst 0 Punkte.</li><li>Die Runde endet, wenn niemand mehr im Spiel ist oder jemand sieben verschiedene Zahlen hat. Das ist ein Flip 7.</li></ol>
+<h3>Aktionskarten</h3><ul><li><b>Freeze:</b> Du bestimmst jemanden, der sofort aussteigt. Seine Punkte behält er.</li><li><b>Flip Three:</b> Du bestimmst jemanden, der drei Karten nacheinander nehmen muss. Das kannst auch du selbst sein.</li><li><b>Second Chance:</b> Rettet dich einmal vor einer doppelten Zahl. Eine zweite gibst du weiter. Am Rundenende verfällt sie.</li></ul>
+<h3>Punkte</h3><ol><li>Zahlenkarten addieren.</li><li>Mit der ×2-Karte diese Summe verdoppeln.</li><li>Pluskarten dazuzählen.</li><li>Bei einem Flip 7 noch 15 Punkte dazu.</li></ol>
+<h3>Ende</h3><p>Hat am Ende einer Runde jemand mindestens 200 Punkte, gewinnt die höchste Punktzahl. Bei Gleichstand spielt ihr noch eine Runde.</p>
+<h3>Spielerzahl</h3><p>Gedacht ist Flip 7 ab 3 Spielern.</p>
+<p style="margin-top:18px"><a href="https://www.hall9000.de/html/ksr/pdf/flip_7" target="_blank" rel="noopener">Ausführliche Kurzregel bei Hall 9000</a></p></div></dialog>
 
 <script>
 {
-const F=['#e3242b','#2d7be0','#ffb800','#12a5a0'],RK='6nimmt-raum';
+const F=['#e3242b','#2d7be0','#ffb800','#12a5a0','#9146d8','#5d8f1f'],RK='6nimmt-raum';
 const SPIELE={'6nimmt':{ziel:66,hoch:false,bild:'ox',titel:'6 nimmt',fehlt:'Ohne Hornochsen bitte 0 eintragen.'},flip7:{ziel:200,hoch:true,bild:'blatt',titel:'Flip 7',fehlt:'Wer überreizt hat, bekommt 0.'}};
 let SP=document.documentElement.dataset.spiel,G=SPIELE[SP]||SPIELE['6nimmt'];const start=SP==='start',NK=SP+'-namen',SK=SP+'-spiele';
-const $=i=>document.getElementById(i),P=[0,1,2,3],ox=()=>'<svg aria-hidden="true" viewBox="0 0 100 80"><use href="#'+G.bild+'"/></svg>';
+const $=i=>document.getElementById(i),P=[0,1,2,3,4,5],ox=()=>'<svg aria-hidden="true" viewBox="0 0 100 80"><use href="#'+G.bild+'"/></svg>';
 const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const rein=t=>String(t??'').replace(/[<>&"']/g,'').trim().slice(0,12),ziff=t=>String(t??'').replace(/\D/g,'').slice(0,3);
-const vier=a=>Array.isArray(a)&&a.length===4&&a.every(rein)?a.map(rein):null;
+const team=a=>Array.isArray(a)&&a.length>1&&a.length<=P.length&&a.every(rein)?a.map(rein):null;
 const LEER=['Spieler 1','Spieler 2','Spieler 3','Spieler 4'];
 const code=(/^#([A-Z2-9]{5})$/.exec(location.hash.toUpperCase())||[])[1],gast=!!code;
-let N=vier(lies(NK,null))||(gast?null:vier(lies('6nimmt-namen',null))||vier(lies('flip7-namen',null))),games=gast?{}:lies(SK,{}),cur=null,edit=-1,entw=['','','',''],busy=false,arm=null,runde=0,gk='',verb=false;
+let N=team(lies(NK,null))||(gast?null:team(lies('6nimmt-namen',null))||team(lies('flip7-namen',null))),games=gast?{}:lies(SK,{}),cur=null,edit=-1,entw=P.map(()=>''),busy=false,arm=null,runde=0,gk='',verb=false;
 const z=v=>Number.isFinite(+v)?Math.min(999,Math.max(0,Math.trunc(+v))):0,zeit=v=>Number.isFinite(+v)?+v:0;
-const runden=g=>Array.isArray(g?.runden)?g.runden.slice(0,300).map(r=>P.map(i=>z(r?.p?.[i]))):[];
-const summe=g=>P.map(i=>runden(g).reduce((a,r)=>a+r[i],0));
+const runden=g=>Array.isArray(g?.runden)?g.runden.slice(0,300).map(r=>namen(g).map((_,i)=>z(r?.p?.[i]))):[];
+const summe=g=>namen(g).map((_,i)=>runden(g).reduce((a,r)=>a+r[i],0));
 const voll=g=>Math.max(...summe(g))>=G.ziel,gleich=g=>G.hoch&&voll(g)&&sieger(summe(g)).length>1,fertig=g=>voll(g)&&!gleich(g);
-const namen=g=>vier(g?.namen)||N||LEER;
-const sieger=s=>P.filter(i=>s[i]===(G.hoch?Math.max:Math.min)(...s));
+const namen=g=>team(g?.namen)||N||LEER;
+const sieger=s=>P.filter(i=>i<s.length&&s[i]===(G.hoch?Math.max:Math.min)(...s));
 const und=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a.at(-1);
 const liste=()=>Object.entries(games).sort((a,b)=>zeit(b[1].at)-zeit(a[1].at));
 const tag=g=>new Date(zeit(g.at)).toLocaleDateString('de-DE',{day:'numeric',month:'numeric',year:'2-digit'});
@@ -190,12 +217,20 @@ const kopf=(t,M)=>'<tr><th>'+t+'</th>'+M.map(n=>'<th>'+n+'</th>').join('')+'</tr
 const key=()=>gast?gk:(aktiv()||'neu'+runde)+':'+runden(games[aktiv()]).length;
 navigator.storage?.persist?.().catch(()=>{});
 // Ältere Spiele ohne eigene Namen bekommen die bisher gespeicherten.
-if(!gast&&N){let neu=false;for(const g of Object.values(games))if(!vier(g.namen)){g.namen=N;neu=true}if(neu)try{localStorage.setItem(SK,JSON.stringify(games))}catch(e){}}
+if(!gast&&N){let neu=false;for(const g of Object.values(games))if(!team(g.namen)){g.namen=N;neu=true}if(neu)try{localStorage.setItem(SK,JSON.stringify(games))}catch(e){}}
+let reihen=[];
+// 6 nimmt: meiste Hornochsen oben, die Leisten rutschen sichtbar an ihren Platz.
+function sortieren(s){
+  const soll=P.slice();if(!G.hoch)soll.sort((a,b)=>(s[b]??-1)-(s[a]??-1)||a-b);
+  const neu=soll.map(i=>reihen[i]),ort=$('rennen');if(neu.every((e,i)=>e===ort.children[i]))return;
+  const vor=new Map(reihen.map(e=>[e,e.getBoundingClientRect().top]));ort.append(...neu);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  reihen.forEach(e=>{const d=vor.get(e)-e.getBoundingClientRect().top;if(d&&!e.hidden)e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:600,easing:'ease-in-out'})})}
 function thema(){document.documentElement.dataset.spiel=SP;document.title=start?'Punkteblock':G.titel+' Punkteblock';
   document.querySelector('meta[name=theme-color]').content=SP==='flip7'?'#3fc1c9':'#ffd324';
   $('ziel').textContent='Schluss bei '+G.ziel;
   $('bunt').innerHTML=(G.hoch?['#e8472f','#0b6b78','#f08a24','#8c2114','#3b7d3a','#c42e6b','#2f55a4']:['#2d7be0','#ffd324','#3fae49','#e3242b','#1a1a1a','#ffffff']).map(c=>ox().replace('<svg','<svg fill="'+c+'"')).join('');
-  $('rennen').innerHTML=P.map(i=>`<div class="lauf"><span></span><div class="bahn"><div class="balken" style="--f:${F[i]};width:0">${ox()}</div></div><span class="num">0</span></div>`).join('')}
+  $('rennen').innerHTML=P.map(i=>`<div class="lauf"><span></span><div class="bahn"><div class="balken" style="--f:${F[i]};width:0">${ox()}</div></div><span class="num">0</span></div>`).join('');reihen=[...$('rennen').children]}
 if(!start)thema();
 
 function felder(alles){if(edit<0)P.forEach(i=>{const e=$('p'+i);if(e.value!==entw[i]&&(alles||!gast||e!==document.activeElement))e.value=entw[i]})}
@@ -203,9 +238,11 @@ function zeig(){
   const id=aktiv(),g=games[id],r=runden(g),s=summe(g),aus=!!g&&fertig(g),max=Math.max(G.ziel,...s),M=namen(g);
   if(edit>=r.length)edit=-1;
   $('titel').textContent=g?'Spiel vom '+tag(g):'Neues Spiel';
-  $('neu').hidden=!g||gast;
-  P.forEach(i=>document.querySelector('label[for=p'+i+'] span').textContent=M[i]);
-  document.querySelectorAll('.lauf').forEach((e,i)=>{e.firstElementChild.textContent=M[i];e.querySelector('.balken').style.width=s[i]/max*100+'%';e.querySelector('.num').textContent=s[i]});
+  $('neu').hidden=!g||gast;$('nneu').hidden=gast;
+  document.documentElement.toggleAttribute('data-viele',M.length>4);$('runden').querySelector('table').className=M.length>4?'viele':'';
+  P.forEach(i=>{const l=document.querySelector('label[for=p'+i+']');l.hidden=i>=M.length;l.firstElementChild.textContent=M[i]||'';if(i>=M.length)entw[i]=''});
+  reihen.forEach((e,i)=>{e.hidden=i>=M.length;if(e.hidden)return;e.firstElementChild.textContent=M[i];e.querySelector('.balken').style.width=s[i]/max*100+'%';e.querySelector('.num').textContent=s[i]});
+  sortieren(s);
   $('ende').hidden=!aus;
   if(aus){const w=sieger(s),l=P.filter(i=>s[i]>=G.ziel);
     $('ende').innerHTML='<b>'+und(w.map(i=>M[i]))+(w.length>1?' gewinnen':' gewinnt')+' mit '+s[w[0]]+'</b>'+und(l.map(i=>M[i]))+(l.length>1?' haben':' hat')+' die '+G.ziel+' erreicht.'}
@@ -224,21 +261,21 @@ function zeig(){
 function archiv(M){
   const alle=liste(),gr=new Map();
   alle.forEach(e=>{const k=namen(e[1]).join('|');gr.has(k)?gr.get(k).push(e):gr.set(k,[e])});
-  const siege=l=>{const w=[0,0,0,0];l.forEach(e=>{if(fertig(e[1]))sieger(summe(e[1])).forEach(i=>w[i]++)});return w};
-  const ich=M.join('|'),w=siege(gr.get(ich)||[]);
+  const siege=(l,n)=>{const w=Array(n).fill(0);l.forEach(e=>{if(fertig(e[1]))sieger(summe(e[1])).forEach(i=>w[i]++)});return w};
+  const ich=M.join('|'),w=siege(gr.get(ich)||[],M.length);
   $('siege').innerHTML=M.map((n,i)=>'<div><span class="num">'+w[i]+'</span>'+n+'</div>').join('');
   $('leer').hidden=!!alle.length;$('tipp').hidden=!alle.length;$('alt').innerHTML='';
   [...gr].sort((a,b)=>(b[0]===ich)-(a[0]===ich)).forEach(([k,l])=>{
-    const t=document.createElement('table');t.style.marginBottom='26px';
+    const t=document.createElement('table');t.style.marginBottom='26px';if(k.split('|').length>4)t.className='viele';
     t.innerHTML='<thead>'+kopf('Datum',k.split('|'))+'</thead><tbody></tbody>';
     l.forEach(([id,g])=>{const s=summe(g),q=fertig(g)?sieger(s):[],tr=document.createElement('tr');
       tr.innerHTML='<td><button type="button">'+tag(g)+(fertig(g)?'':'<br>offen')+'</button></td>'+s.map((v,i)=>'<td'+(q.includes(i)?' class="top"':'')+'><span>'+v+'</span></td>').join('');
       tr.querySelector('button').onclick=()=>{cur=id;leeren(1);zeig();$('titel').scrollIntoView({block:'center'})};
       t.tBodies[0].append(tr)});
-    if(k!==ich)t.insertAdjacentHTML('beforeend','<tfoot><tr><td>Siege</td>'+siege(l).map(v=>'<td>'+v+'</td>').join('')+'</tr></tfoot>');
+    if(k!==ich)t.insertAdjacentHTML('beforeend','<tfoot><tr><td>Siege</td>'+siege(l,k.split('|').length).map(v=>'<td>'+v+'</td>').join('')+'</tr></tfoot>');
     $('alt').append(t)});
 }
-function leeren(alles){edit=-1;if(alles)entw=['','','',''];felder(1);$('info').textContent='';entsch()}
+function leeren(alles){edit=-1;if(alles)entw=P.map(()=>'');felder(1);$('info').textContent='';entsch()}
 function entsch(){if(arm){clearTimeout(arm.t);arm.b.textContent=arm.x;arm=null}}
 function sicher(b,tu){if(arm?.b===b){entsch();tu();return}entsch();arm={b,x:b.textContent,t:setTimeout(entsch,4000)};b.textContent='Wirklich löschen?'}
 function speichern(id,g){
@@ -253,7 +290,7 @@ function eintragen(v){
 }
 P.forEach(i=>$('p'+i).oninput=e=>{const v=ziff(e.target.value);if(e.target.value!==v)e.target.value=v;if(edit>=0)return;entw[i]=v;sende({t:'tipp',i,v,k:key()})});
 $('form').onsubmit=e=>{e.preventDefault();
-  const v=P.map(i=>$('p'+i).value.trim()),x=v.findIndex(t=>!/^\d+$/.test(t)),M=namen(games[aktiv()]);
+  const M=namen(games[aktiv()]),v=M.map((_,i)=>$('p'+i).value.trim()),x=v.findIndex(t=>!/^\d+$/.test(t));
   if(x>=0){$('info').textContent='Bei '+M[x]+' fehlt eine Zahl. '+G.fehlt;$('p'+x).focus();return}
   $('info').textContent='';document.activeElement?.blur?.();
   if(gast)sende({t:'ok',v,k:gk});else eintragen(v.map(z));
@@ -265,12 +302,14 @@ $('spielweg').onclick=()=>sicher($('spielweg'),()=>{if(speichern(aktiv(),null)){
 $('runden').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;leeren();edit=+b.dataset.r;runden(games[aktiv()])[edit].forEach((v,i)=>$('p'+i).value=v);zeig();$('p0').focus()};
 
 // Namen
-const fragen=()=>{$('namen').hidden=false;$('block').hidden=true;$('gem').hidden=!!N;$('auf').hidden=!N;const M=namen(games[aktiv()]);if(N)P.forEach(i=>$('n'+i).value=M[i]);$('namen').scrollIntoView({block:'center'})};
+const fragen=()=>{$('namen').hidden=false;$('block').hidden=true;$('gem').hidden=!!N;$('auf').hidden=!N;const M=namen(games[aktiv()]);if(N)P.forEach(i=>$('n'+i).value=M[i]||'');$('namen').scrollIntoView({block:'center'})};
 $('nneu').onclick=fragen;
-$('namen').onsubmit=e=>{e.preventDefault();const v=P.map(i=>rein($('n'+i).value)),x=v.findIndex(t=>!t);
-  if(x>=0){$('ninfo').textContent='Name '+(x+1)+' fehlt noch.';$('n'+x).focus();return}
+$('namen').onsubmit=e=>{e.preventDefault();const roh=P.map(i=>rein($('n'+i).value)),dabei=P.filter(i=>roh[i]),v=dabei.map(i=>roh[i]);
+  if(v.length<2){$('ninfo').textContent='Tragt mindestens zwei Namen ein.';$('n'+(roh[0]?1:0)).focus();return}
   try{localStorage.setItem(NK,JSON.stringify(v))}catch(e){$('ninfo').textContent='Dieser Browser erlaubt kein Speichern.';return}
-  N=v;const id=aktiv(),g=games[id];if(g&&!fertig(g))speichern(id,{...g,namen:v});else if(g){cur='neu';runde++}
+  // Im offenen Spiel bleiben die Punkte bei ihrem Spieler, Neue starten mit 0.
+  const id=aktiv(),g=games[id],alt=runden(g);N=v;if(g&&!fertig(g))speichern(id,{...g,namen:v,runden:alt.map(p=>({p:dabei.map(i=>p[i]??0)}))});else if(g){cur='neu';runde++}
+  entw=P.map(i=>entw[dabei[i]]??'');
   $('ninfo').textContent='';$('namen').hidden=true;$('block').hidden=$('gem').hidden=$('auf').hidden=false;leeren();zeig()};
 
 // Gemeinsam: Das Handy, das die Runde öffnet, führt den Spielstand. Die anderen verbinden sich direkt damit.
@@ -305,7 +344,7 @@ async function oeffnen(){
       if(m.k!==key())return c.send(stand());
       if(fertig(games[aktiv()]))return;
       if(m.t==='tipp'&&P.includes(m.i)){fern(m.i,ziff(m.v));sende({t:'tipp',i:m.i,v:entw[m.i],k:m.k},c)}
-      if(m.t==='ok'&&edit<0&&Array.isArray(m.v)&&m.v.length===4&&m.v.every(x=>/^\d{1,3}$/.test(x)))eintragen(m.v.map(z));
+      if(m.t==='ok'&&edit<0&&Array.isArray(m.v)&&m.v.length===namen(games[aktiv()]).length&&m.v.every(x=>/^\d{1,3}$/.test(x)))eintragen(m.v.map(z));
     });
     const weg=()=>{if(conns.delete(c)){raumzeig();sende(stand())}};c.on('close',weg);c.on('error',weg)});
   p.on('disconnected',()=>{if(p===peer&&!p.destroyed){offen=false;raumzeig();setTimeout(()=>{if(p===peer&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},2000)}});
@@ -316,6 +355,7 @@ $('auf').onclick=()=>{raum=zufall(5);merke();oeffnen();wachen()};
 $('zu').onclick=()=>{sende({t:'ende'});raum=null;merke();clearTimeout(timer);raumzeig();setTimeout(trennen,300);wach?.release?.().catch(()=>{})};
 $('teil').onclick=async()=>{const url=location.origin+location.pathname+'#'+raum,b=$('teil');
   try{if(navigator.share)return await navigator.share({title:G.titel+' Punkteblock',url});await navigator.clipboard.writeText(url);b.textContent='Link kopiert';setTimeout(()=>b.textContent='Link teilen',2000)}catch(e){if(e.name!=='AbortError')$('rstatus').textContent=url}};
+$('rauf').onclick=()=>{$('regeln').showModal();$('regeln').scrollTop=0};$('rzu').onclick=()=>$('regeln').close();$('regeln').onclick=e=>{if(e.target===$('regeln'))$('regeln').close()};
 for(const[f,c]of[['bei','code'],['bei2','code2']])$(f).onsubmit=e=>{e.preventDefault();const v=$(c).value.trim().toUpperCase();if(/^[A-Z2-9]{5}$/.test(v))location.hash=v;else $(c).focus()};
 addEventListener('hashchange',()=>location.reload());
 
@@ -332,7 +372,7 @@ async function beitreten(){
     c.on('data',m=>{if(p!==peer||!m)return;zuletzt=Date.now();
       if(m.t==='ende'){ende=true;trennen();zeig();gstatus('Die gemeinsame Runde wurde beendet.')}
       if(m.t==='tipp'&&m.k===gk&&P.includes(m.i))fern(m.i,ziff(m.v));
-      if(m.t==='stand'){const neu=gk!==String(m.k),sp=Object.hasOwn(SPIELE,m.s)?m.s:'6nimmt';if(sp!==SP){SP=sp;G=SPIELE[SP];thema()}verb=true;gk=String(m.k);N=vier(m.namen)||LEER;
+      if(m.t==='stand'){const neu=gk!==String(m.k),sp=Object.hasOwn(SPIELE,m.s)?m.s:'6nimmt';if(sp!==SP){SP=sp;G=SPIELE[SP];thema()}verb=true;gk=String(m.k);N=team(m.namen)||LEER;
         games=Array.isArray(m.runden)&&m.runden.length?{g:{at:zeit(m.at),namen:N,runden:m.runden}}:{};
         P.forEach(i=>{if(neu||$('p'+i)!==document.activeElement)entw[i]=ziff(m.entw?.[i])});if(neu)$('info').textContent='';felder(neu);zeig();gstatus('Gemeinsame Runde '+code+', '+z(m.n)+' Handys dabei')}
     })});
