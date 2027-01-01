@@ -223,13 +223,13 @@ $('spielweg').onclick=()=>sicher($('spielweg'),()=>{if(speichern(aktiv(),null)){
 $('runden').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;leeren();edit=+b.dataset.r;runden(games[aktiv()])[edit].forEach((v,i)=>$('p'+i).value=v);zeig();$('p0').focus()};
 
 // Namen
-const fragen=()=>{$('namen').hidden=false;$('block').hidden=$('gem').hidden=true;const M=namen(games[aktiv()]);if(N)P.forEach(i=>$('n'+i).value=M[i]);$('namen').scrollIntoView({block:'center'})};
+const fragen=()=>{$('namen').hidden=false;$('block').hidden=true;$('gem').hidden=!!N;$('auf').hidden=!N;const M=namen(games[aktiv()]);if(N)P.forEach(i=>$('n'+i).value=M[i]);$('namen').scrollIntoView({block:'center'})};
 $('nneu').onclick=fragen;
 $('namen').onsubmit=e=>{e.preventDefault();const v=P.map(i=>rein($('n'+i).value)),x=v.findIndex(t=>!t);
   if(x>=0){$('ninfo').textContent='Name '+(x+1)+' fehlt noch.';$('n'+x).focus();return}
   try{localStorage.setItem(NK,JSON.stringify(v))}catch(e){$('ninfo').textContent='Dieser Browser erlaubt kein Speichern.';return}
   N=v;const id=aktiv(),g=games[id];if(g&&!fertig(g))speichern(id,{...g,namen:v});else if(g){cur='neu';runde++}
-  $('ninfo').textContent='';$('namen').hidden=true;$('block').hidden=$('gem').hidden=false;leeren();zeig()};
+  $('ninfo').textContent='';$('namen').hidden=true;$('block').hidden=$('gem').hidden=$('auf').hidden=false;leeren();zeig()};
 
 // Gemeinsam: Das Handy, das die Runde öffnet, führt den Spielstand. Die anderen verbinden sich direkt damit.
 const RAUM='6nimmt-pb-',cfg=window.__peer||{};let peer=null,conns=new Map(),zuletzt=0,timer=0,offen=false,raum=null,wach=null,ende=false;
