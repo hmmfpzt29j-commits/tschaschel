@@ -2,30 +2,34 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>6 nimmt Punkteblock</title>
+<title>Punkteblock</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#ffd324"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="6 nimmt"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>document.documentElement.dataset.spiel={'#spiel-6nimmt':'6nimmt','#spiel-flip7':'flip7'}[location.hash]||(/^#[a-z2-9]{5}$/i.test(location.hash)?'6nimmt':'start')</script>
 <style>
 @font-face{font-family:"Bowlby One";src:url(titel.woff2)}@font-face{font-family:Nunito;font-weight:600;src:url(text600.woff2)}@font-face{font-family:Nunito;font-weight:800;src:url(text800.woff2)}
-:root{--lila:#4a1d80;--tief:#2f0f57;--gelb:#ffd324;--rot:#e3242b;--papier:#fffaf0;--ink:#2a1245;--tuerkis:#12a5a0}
+:root{--lila:#4a1d80;--tief:#2f0f57;--gelb:#ffd324;--rot:#e3242b;--papier:#fffaf0;--ink:#2a1245;--tuerkis:#12a5a0;--hell:#eadff5;--fern:#d9f5f3;--fok:#12a5a0}
+[data-spiel=flip7]{--lila:#e8472f;--tief:#8c2114;--gelb:#3fc1c9;--rot:#0b6b78;--ink:#33150f;--tuerkis:#ffc42e;--hell:#f8dfd0;--fern:#fff1c4;--fok:#0b6b78}
+[data-spiel=start] .spielt,html:not([data-spiel=start]) #start,[data-spiel=flip7] .n6,[data-spiel="6nimmt"] .f7{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:light;background:var(--lila);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.num{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
 h2{font-size:24px}p{margin:0}
 .in{max-width:920px;margin:auto;padding-inline:max(4vw,16px)}
+[data-spiel=flip7] .zack{background:radial-gradient(circle at 50% 0,var(--z) 16.5px,#0000 17.5px) 50% 0/36px 18px repeat-x!important}
 .zack{height:18px;background:conic-gradient(from -45deg at bottom,#0000,var(--z) 1deg 89deg,#0000 90deg) 50% 0/36px 18px repeat-x;margin-top:-1px;position:relative}
 button{font:800 16px Nunito,system-ui,sans-serif;min-height:46px;padding:8px 20px;border:0;border-radius:10px;cursor:pointer;background:var(--tief);color:#fff}
 button.go{background:var(--rot)}button.still{background:#0000;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--tuerkis);outline-offset:2px}
+:focus-visible{outline:3px solid var(--fok);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ox" viewBox="0 0 100 80"><path d="M30 26C14 28 5 18 6 3c8 9 17 11 29 11h30c12 0 21-2 29-11 1 15-8 25-24 23 8 3 14 4 20 3-3 9-11 12-19 10-1 13-5 20-7 25-3 9-9 13-14 13s-11-4-14-13c-2-5-6-12-7-25-8 2-16-1-19-10 6 1 12 0 20-3z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ox" viewBox="0 0 100 80"><path d="M30 26C14 28 5 18 6 3c8 9 17 11 29 11h30c12 0 21-2 29-11 1 15-8 25-24 23 8 3 14 4 20 3-3 9-11 12-19 10-1 13-5 20-7 25-3 9-9 13-14 13s-11-4-14-13c-2-5-6-12-7-25-8 2-16-1-19-10 6 1 12 0 20-3z"/></symbol><symbol id="blatt" viewBox="0 0 100 80"><rect x="14" y="12" width="44" height="60" rx="8" transform="rotate(-14 36 42)"/><rect x="36" y="8" width="46" height="64" rx="8" transform="rotate(7 59 40)"/><path d="M47 24h25l-11 34" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></symbol></svg>
 
 <style>
 header{background:var(--gelb);overflow:hidden}
@@ -33,12 +37,15 @@ header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-
 header h1{font-size:clamp(32px,5.6vw,50px)}
 header p{margin-top:10px;max-width:24em}
 header div div{align-self:center;padding-bottom:22px}
+.zur{grid-column:1/-1;justify-self:start;color:var(--ink);font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center;margin:-10px 0 -8px}
 header svg{display:block;width:100%;max-height:250px}
 @media(max-width:700px){header div div{display:contents}header h1{grid-column:1/-1;font-size:clamp(27px,8vw,44px)}header p{align-self:center;padding-bottom:20px}}
 </style>
-<header><div class="in">
-<div><h1>6 nimmt Punkteblock</h1><p>Wer zuerst 66 Hornochsen hat, beendet das Spiel. Die wenigsten gewinnen.</p></div>
-<svg viewBox="0 0 400 250" role="img" aria-label="Ein verdutzter Ochse schaut über die Zickzackkante">
+<header class="spielt"><div class="in">
+<a href="#" class="zur">‹ Spielauswahl</a>
+<div class="n6"><h1>6 nimmt Punkteblock</h1><p>Wer zuerst 66 Hornochsen hat, beendet das Spiel. Die wenigsten gewinnen.</p></div>
+<div class="f7"><h1>Flip 7 Punkteblock</h1><p>Wer 200 Punkte erreicht, beendet das Spiel. Die meisten gewinnen.</p></div>
+<svg class="n6" viewBox="0 0 400 250" role="img" aria-label="Ein verdutzter Ochse schaut über die Zickzackkante">
 <path d="M0 250 0 190 40 150 80 190 120 150 160 190 200 150 240 190 280 150 320 190 360 150 400 190V250z" fill="#f5a800"/>
 <path d="M132 92C70 100 28 66 34 8c26 34 62 42 108 42z" fill="#fffaf0"/><path d="M34 8c-6 58 36 92 98 84l2-12C84 84 46 62 34 8z" fill="#dcc9a6"/>
 <path d="M268 92c62 8 104-26 98-84-26 34-62 42-108 42z" fill="#fffaf0"/><path d="M366 8c6 58-36 92-98 84l-2-12c50 4 88-18 100-72z" fill="#dcc9a6"/>
@@ -52,15 +59,42 @@ header svg{display:block;width:100%;max-height:250px}
 <path d="M236 163c22 9 36 25 36 49 0 20-8 32-18 38h-30c26-20 30-60 12-87z" fill="#f0937c"/>
 <ellipse cx="172" cy="196" rx="11" ry="14" fill="#2a1245"/><ellipse cx="228" cy="196" rx="11" ry="14" fill="#2a1245"/>
 <path d="M172 232q14-10 28 0t28 0" fill="none" stroke="#2a1245" stroke-width="6" stroke-linecap="round"/>
-</svg></div></header>
-<div class="zack" style="--z:var(--gelb)"></div>
+</svg>
+<svg class="f7" viewBox="0 0 400 250" role="img" aria-label="Sieben verschiedene Zahlenkarten im Fächer"><g fill="#7fdbe0"><path d="M200 330L800 330L797 270z"/><path d="M200 330L788 211L773 153z"/><path d="M200 330L753 96L727 42z"/><path d="M200 330L695 -9L659 -57z"/><path d="M200 330L618 -100L573 -140z"/><path d="M200 330L524 -175L472 -205z"/><path d="M200 330L417 -229L360 -248z"/><path d="M200 330L302 -261L242 -268z"/><path d="M200 330L182 -270L123 -265z"/><path d="M200 330L64 -254L6 -238z"/><path d="M200 330L-50 -216L-103 -188z"/><path d="M200 330L-153 -155L-200 -117z"/><path d="M200 330L-242 -75L-281 -29z"/><path d="M200 330L-314 21L-342 74z"/><path d="M200 330L-365 129L-383 186z"/><path d="M200 330L-394 245L-399 305z"/></g><g transform="rotate(-34.5 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#e8472f" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="54" fill="#e8472f">3</text></g><g transform="rotate(-23.0 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#0b6b78" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="40" fill="#0b6b78">12</text></g><g transform="rotate(-11.5 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#f08a24" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="54" fill="#f08a24">9</text></g><g transform="rotate(0.0 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#8c2114" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="54" fill="#8c2114">7</text></g><g transform="rotate(11.5 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#3b7d3a" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="54" fill="#3b7d3a">5</text></g><g transform="rotate(23.0 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#c42e6b" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="40" fill="#c42e6b">11</text></g><g transform="rotate(34.5 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#2f55a4" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="54" fill="#2f55a4">1</text></g><path d="M40 250q160-92 320 0z" fill="#ffc42e"/></svg></div></header>
+<div class="zack spielt" style="--z:var(--gelb)"></div>
 
+<style>
+#start{padding-block:28px 48px;color:#fffaf0}#start h1{font-size:clamp(32px,8vw,50px)}#start>p{margin:8px 0 22px}
+.wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.wahl a{display:grid;grid-template-columns:minmax(0,1fr) 46%;align-items:end;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 8px 0 var(--tief);color:#2a1245;background:#ffd324;min-height:170px}
+.wahl a+a{background:#3fc1c9;color:#33150f}.wahl svg{display:block;width:100%;height:100%;max-height:200px}
+.wahl div{padding:18px 0 18px 18px;align-self:center}.wahl h2{font-size:30px}.wahl p{margin-top:6px;font-size:15px}
+#bei2{border:0;display:flex;gap:10px;align-items:end;max-width:440px;padding:0;margin-top:34px}#bei2 label{flex:1}#bei2 input{text-transform:uppercase}#bei2 button{min-height:60px;background:#e3242b}
+</style>
+<section id="start" class="in"><h1>Was spielt ihr?</h1><p>Such dir einen Punkteblock aus.</p>
+<nav class="wahl"><a href="#spiel-6nimmt"><div><h2>6 nimmt</h2><p id="s-6nimmt">Bis 66, die wenigsten gewinnen</p></div><svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMax slice" aria-label="Ein verdutzter Ochse schaut über die Zickzackkante">
+<path d="M0 250 0 190 40 150 80 190 120 150 160 190 200 150 240 190 280 150 320 190 360 150 400 190V250z" fill="#f5a800"/>
+<path d="M132 92C70 100 28 66 34 8c26 34 62 42 108 42z" fill="#fffaf0"/><path d="M34 8c-6 58 36 92 98 84l2-12C84 84 46 62 34 8z" fill="#dcc9a6"/>
+<path d="M268 92c62 8 104-26 98-84-26 34-62 42-108 42z" fill="#fffaf0"/><path d="M366 8c6 58-36 92-98 84l-2-12c50 4 88-18 100-72z" fill="#dcc9a6"/>
+<path d="M128 100c-34-6-62 2-76 26 28 18 58 16 84-4z" fill="#6b2fb0"/><path d="M272 100c34-6 62 2 76 26-28 18-58 16-84-4z" fill="#4a1d80"/>
+<path d="M200 36c-54 0-82 28-80 74 2 50 22 70 24 140h112c2-70 22-90 24-140 2-46-26-74-80-74z" fill="#6b2fb0"/>
+<path d="M228 39c34 9 54 33 52 71-2 50-22 70-24 140h-34c22-60 30-150 6-211z" fill="#4a1d80"/>
+<path d="M156 46l10-32 16 20 16-30 16 30 18-20 10 34-20 22-14-14-12 20-14-20-12 14z" fill="#2f0f57"/>
+<circle cx="168" cy="110" r="25" fill="#fff"/><circle cx="232" cy="106" r="29" fill="#fff"/><circle cx="176" cy="116" r="9" fill="#2a1245"/><circle cx="222" cy="114" r="9" fill="#2a1245"/>
+<path d="M140 78l42-4M214 64l46 8" stroke="#2f0f57" stroke-width="9" stroke-linecap="round"/>
+<path d="M200 156c-46 0-72 22-72 56 0 20 8 32 18 38h108c10-6 18-18 18-38 0-34-26-56-72-56z" fill="#ffb9a3"/>
+<path d="M236 163c22 9 36 25 36 49 0 20-8 32-18 38h-30c26-20 30-60 12-87z" fill="#f0937c"/>
+<ellipse cx="172" cy="196" rx="11" ry="14" fill="#2a1245"/><ellipse cx="228" cy="196" rx="11" ry="14" fill="#2a1245"/>
+<path d="M172 232q14-10 28 0t28 0" fill="none" stroke="#2a1245" stroke-width="6" stroke-linecap="round"/>
+</svg></a>
+<a href="#spiel-flip7"><div><h2>Flip 7</h2><p id="s-flip7">Bis 200, die meisten gewinnen</p></div><svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMax slice" aria-label="Sieben verschiedene Zahlenkarten im Fächer"><g fill="#7fdbe0"><path d="M200 330L800 330L797 270z"/><path d="M200 330L788 211L773 153z"/><path d="M200 330L753 96L727 42z"/><path d="M200 330L695 -9L659 -57z"/><path d="M200 330L618 -100L573 -140z"/><path d="M200 330L524 -175L472 -205z"/><path d="M200 330L417 -229L360 -248z"/><path d="M200 330L302 -261L242 -268z"/><path d="M200 330L182 -270L123 -265z"/><path d="M200 330L64 -254L6 -238z"/><path d="M200 330L-50 -216L-103 -188z"/><path d="M200 330L-153 -155L-200 -117z"/><path d="M200 330L-242 -75L-281 -29z"/><path d="M200 330L-314 21L-342 74z"/><path d="M200 330L-365 129L-383 186z"/><path d="M200 330L-394 245L-399 305z"/></g><g transform="rotate(-34.5 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#e8472f" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="54" fill="#e8472f">3</text></g><g transform="rotate(-23.0 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#0b6b78" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="40" fill="#0b6b78">12</text></g><g transform="rotate(-11.5 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#f08a24" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="54" fill="#f08a24">9</text></g><g transform="rotate(0.0 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#8c2114" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="54" fill="#8c2114">7</text></g><g transform="rotate(11.5 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#3b7d3a" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="54" fill="#3b7d3a">5</text></g><g transform="rotate(23.0 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#c42e6b" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="40" fill="#c42e6b">11</text></g><g transform="rotate(34.5 200 330)"><rect x="163" y="46" width="78" height="118" rx="11" fill="#33150f" opacity=".25"/><rect x="159" y="42" width="78" height="118" rx="11" fill="#fffaf0"/><rect x="165" y="48" width="66" height="106" rx="7" fill="none" stroke="#2f55a4" stroke-width="4"/><text x="198" y="116" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="54" fill="#2f55a4">1</text></g><path d="M40 250q160-92 320 0z" fill="#ffc42e"/></svg></a></nav>
+<form id="bei2" novalidate><label for="code2">Code von Mitspielern<input id="code2" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button>Beitreten</button></form></section>
 <style>
 main{padding-block:22px 40px}
 .karte{background:var(--papier);border-radius:18px;padding:clamp(16px,3vw,28px);box-shadow:0 8px 0 var(--tief)}
 .kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 .lauf{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3.4em;align-items:center;gap:10px;margin-top:14px;font-weight:800}
-.bahn{height:36px;border-radius:8px;background:#eadff5;padding-right:42px}
+.bahn{height:36px;border-radius:8px;background:var(--hell);padding-right:42px}
 .balken{height:36px;position:relative;border-radius:8px;transition:width .5s;background:linear-gradient(135deg,#0002 25%,#0000 25%) 0 0/18px 36px,linear-gradient(225deg,#0002 25%,#0000 25%) 0 0/18px 36px,var(--f)}
 .balken svg{position:absolute;right:-42px;top:-1px;width:46px;height:38px;fill:var(--f);stroke:var(--ink);stroke-width:4}
 .lauf .num{font-size:24px;text-align:right}
@@ -74,8 +108,8 @@ input{display:block;width:100%;height:60px;margin-top:4px;text-align:center;font
 .zwei{grid-template-columns:repeat(2,minmax(0,1fr))}.zwei input{font-size:18px}label span{display:block;overflow:hidden;text-overflow:ellipsis}.lauf>span:first-child,th{overflow:hidden;text-overflow:ellipsis}
 #gem p{margin:8px 0}#bei{display:flex;gap:10px;align-items:end;margin-top:18px}#bei label{flex:1}#bei button{min-height:60px}#bei input{text-transform:uppercase}
 .raum{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0}#qr svg{display:block;width:100%;height:auto;background:#fff;border-radius:8px}#rcode{font-size:30px}
-#gstatus{background:#eadff5;border-radius:10px;padding:10px 14px;margin-top:14px}#gstatus button{min-height:44px;margin-left:8px}
-input.fern{border-color:var(--tuerkis);background:#d9f5f3}input{transition:background .4s}#alt2 table{margin-top:24px}
+#gstatus{background:var(--hell);border-radius:10px;padding:10px 14px;margin-top:14px}#gstatus button{min-height:44px;margin-left:8px}
+input.fern{border-color:var(--tuerkis);background:var(--fern)}input{transition:background .4s}#alt2 table{margin-top:24px}
 .tasten{display:flex;flex-wrap:wrap;gap:10px}
 #info{min-height:1.5em;margin-top:8px;color:#b3141a}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;margin-top:12px}
@@ -83,15 +117,15 @@ th,td{padding:6px 2px;text-align:center;font-size:15px}th{font-size:14px;font-we
 td{border-top:2px solid #2a124522}td:first-child,th:first-child{text-align:left}
 td button{min-height:44px;padding:4px 8px;font-size:14px;background:#2a124514;color:inherit;width:100%}
 td.top{font-weight:800}td.top span{background:var(--gelb);color:var(--ink);border-radius:8px;padding:5px 9px}
-#runden{margin-top:24px}
+#runden{margin-top:24px}#regel{background:var(--hell);border-radius:10px;padding:12px 14px;font-size:15px}
 </style>
-<main class="in"><form id="namen" class="karte" hidden novalidate style="margin:0 0 24px;border:0">
+<main class="in spielt"><form id="namen" class="karte" hidden novalidate style="margin:0 0 24px;border:0">
 <h2>Wer spielt mit?</h2><div class="felder zwei"><label for="n0">Name 1<input id="n0" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n1">Name 2<input id="n1" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n2">Name 3<input id="n2" maxlength="12" autocomplete="off" autocapitalize="words"></label><label for="n3">Name 4<input id="n3" maxlength="12" autocomplete="off" autocapitalize="words"></label></div>
 <p style="margin-bottom:12px">Andere Mitspieler? Dann vorher auf „Neues Spiel“ tippen. Fertige Spiele behalten ihre Namen.</p><button class="go">Namen speichern</button><p id="ninfo" role="alert" style="margin-top:8px;color:#b3141a"></p></form>
 <section class="karte" id="block">
 <div class="kopf"><h2 id="titel">Neues Spiel</h2><button id="neu" class="still" type="button">Neues Spiel</button></div>
 <p id="gstatus" role="status" hidden></p>
-<div id="rennen"></div><p class="ziel">Schluss bei 66</p>
+<div id="rennen"></div><p class="ziel" id="ziel"></p>
 <div id="ende" hidden role="status"></div>
 <form id="form" novalidate>
 <h2 id="ftitel">Runde 1 eintragen</h2>
@@ -104,6 +138,7 @@ td.top{font-weight:800}td.top span{background:var(--gelb);color:var(--ink);borde
 <div class="tasten"><button class="go" id="ok">Runde eintragen</button><button id="weg" type="button" class="still" hidden>Runde löschen</button><button id="ab" type="button" class="still" hidden>Abbrechen</button></div>
 </form>
 <p id="info" role="alert"></p>
+<p class="f7" id="regel"><b>So zählt ihr:</b> Zahlenkarten addieren, bei ×2 diese Summe verdoppeln, dann die Pluskarten dazu. Sieben verschiedene Zahlen geben 15 extra. Wer überreizt hat, bekommt 0.</p>
 <div id="runden" hidden><h2>Alle Runden</h2><table><thead></thead><tbody></tbody></table>
 <p style="font-size:14px;margin:10px 0">Zum Ändern auf die Runde tippen.</p><button id="spielweg" type="button" class="still">Spiel löschen</button></div>
 </section>
@@ -123,28 +158,30 @@ footer .zack{margin:0}
 .siege .num{font-size:44px;display:block}
 footer td{border-color:#06282f44}footer td button{background:#ffffff55}
 </style>
-<div style="background:var(--tuerkis)"><div class="zack" style="--z:var(--lila)"></div></div>
-<footer><div class="in"><div class="bunt" id="bunt" aria-hidden="true"></div>
+<div class="spielt" style="background:var(--tuerkis)"><div class="zack" style="--z:var(--lila)"></div></div>
+<footer class="spielt"><div class="in"><div class="bunt" id="bunt" aria-hidden="true"></div>
 <h2>Gewonnene Spiele</h2><div class="siege" id="siege"></div>
 <h2>Alle Spiele</h2><p id="leer">Jedes Spiel erscheint hier ab der ersten Runde und bleibt stehen.</p><p id="tipp" hidden>Auf das Datum tippen, um ein Spiel mit allen Runden zu öffnen. Offene Spiele könnt ihr so weiterspielen.</p>
 <div id="alt"></div><p style="margin-top:28px"><button type="button" class="still" id="nneu">Namen ändern</button></p></div></footer>
 
 <script>
 {
-const F=['#e3242b','#2d7be0','#ffb800','#12a5a0'],ENDE=66,NK='6nimmt-namen',SK='6nimmt-spiele',RK='6nimmt-raum';
-const $=i=>document.getElementById(i),P=[0,1,2,3],ox='<svg aria-hidden="true" viewBox="0 0 100 80"><use href="#ox"/></svg>';
+const F=['#e3242b','#2d7be0','#ffb800','#12a5a0'],RK='6nimmt-raum';
+const SPIELE={'6nimmt':{ziel:66,hoch:false,bild:'ox',titel:'6 nimmt',fehlt:'Ohne Hornochsen bitte 0 eintragen.'},flip7:{ziel:200,hoch:true,bild:'blatt',titel:'Flip 7',fehlt:'Wer überreizt hat, bekommt 0.'}};
+let SP=document.documentElement.dataset.spiel,G=SPIELE[SP]||SPIELE['6nimmt'];const start=SP==='start',NK=SP+'-namen',SK=SP+'-spiele';
+const $=i=>document.getElementById(i),P=[0,1,2,3],ox=()=>'<svg aria-hidden="true" viewBox="0 0 100 80"><use href="#'+G.bild+'"/></svg>';
 const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const rein=t=>String(t??'').replace(/[<>&"']/g,'').trim().slice(0,12),ziff=t=>String(t??'').replace(/\D/g,'').slice(0,3);
 const vier=a=>Array.isArray(a)&&a.length===4&&a.every(rein)?a.map(rein):null;
 const LEER=['Spieler 1','Spieler 2','Spieler 3','Spieler 4'];
 const code=(/^#([A-Z2-9]{5})$/.exec(location.hash.toUpperCase())||[])[1],gast=!!code;
-let N=vier(lies(NK,null)),games=gast?{}:lies(SK,{}),cur=null,edit=-1,entw=['','','',''],busy=false,arm=null,runde=0,gk='',verb=false;
+let N=vier(lies(NK,null))||(gast?null:vier(lies('6nimmt-namen',null))||vier(lies('flip7-namen',null))),games=gast?{}:lies(SK,{}),cur=null,edit=-1,entw=['','','',''],busy=false,arm=null,runde=0,gk='',verb=false;
 const z=v=>Number.isFinite(+v)?Math.min(999,Math.max(0,Math.trunc(+v))):0,zeit=v=>Number.isFinite(+v)?+v:0;
 const runden=g=>Array.isArray(g?.runden)?g.runden.slice(0,300).map(r=>P.map(i=>z(r?.p?.[i]))):[];
 const summe=g=>P.map(i=>runden(g).reduce((a,r)=>a+r[i],0));
-const fertig=g=>Math.max(...summe(g))>=ENDE;
+const voll=g=>Math.max(...summe(g))>=G.ziel,gleich=g=>G.hoch&&voll(g)&&sieger(summe(g)).length>1,fertig=g=>voll(g)&&!gleich(g);
 const namen=g=>vier(g?.namen)||N||LEER;
-const sieger=s=>P.filter(i=>s[i]===Math.min(...s));
+const sieger=s=>P.filter(i=>s[i]===(G.hoch?Math.max:Math.min)(...s));
 const und=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a.at(-1);
 const liste=()=>Object.entries(games).sort((a,b)=>zeit(b[1].at)-zeit(a[1].at));
 const tag=g=>new Date(zeit(g.at)).toLocaleDateString('de-DE',{day:'numeric',month:'numeric',year:'2-digit'});
@@ -154,20 +191,25 @@ const key=()=>gast?gk:(aktiv()||'neu'+runde)+':'+runden(games[aktiv()]).length;
 navigator.storage?.persist?.().catch(()=>{});
 // Ältere Spiele ohne eigene Namen bekommen die bisher gespeicherten.
 if(!gast&&N){let neu=false;for(const g of Object.values(games))if(!vier(g.namen)){g.namen=N;neu=true}if(neu)try{localStorage.setItem(SK,JSON.stringify(games))}catch(e){}}
-$('bunt').innerHTML=['#2d7be0','#ffd324','#3fae49','#e3242b','#1a1a1a','#ffffff'].map(c=>ox.replace('<svg','<svg fill="'+c+'"')).join('');
-$('rennen').innerHTML=P.map(i=>`<div class="lauf"><span></span><div class="bahn"><div class="balken" style="--f:${F[i]};width:0">${ox}</div></div><span class="num">0</span></div>`).join('');
+function thema(){document.documentElement.dataset.spiel=SP;document.title=start?'Punkteblock':G.titel+' Punkteblock';
+  document.querySelector('meta[name=theme-color]').content=SP==='flip7'?'#3fc1c9':'#ffd324';
+  $('ziel').textContent='Schluss bei '+G.ziel;
+  $('bunt').innerHTML=(G.hoch?['#e8472f','#0b6b78','#f08a24','#8c2114','#3b7d3a','#c42e6b','#2f55a4']:['#2d7be0','#ffd324','#3fae49','#e3242b','#1a1a1a','#ffffff']).map(c=>ox().replace('<svg','<svg fill="'+c+'"')).join('');
+  $('rennen').innerHTML=P.map(i=>`<div class="lauf"><span></span><div class="bahn"><div class="balken" style="--f:${F[i]};width:0">${ox()}</div></div><span class="num">0</span></div>`).join('')}
+if(!start)thema();
 
 function felder(alles){if(edit<0)P.forEach(i=>{const e=$('p'+i);if(e.value!==entw[i]&&(alles||!gast||e!==document.activeElement))e.value=entw[i]})}
 function zeig(){
-  const id=aktiv(),g=games[id],r=runden(g),s=summe(g),aus=!!g&&fertig(g),max=Math.max(ENDE,...s),M=namen(g);
+  const id=aktiv(),g=games[id],r=runden(g),s=summe(g),aus=!!g&&fertig(g),max=Math.max(G.ziel,...s),M=namen(g);
   if(edit>=r.length)edit=-1;
   $('titel').textContent=g?'Spiel vom '+tag(g):'Neues Spiel';
   $('neu').hidden=!g||gast;
   P.forEach(i=>document.querySelector('label[for=p'+i+'] span').textContent=M[i]);
   document.querySelectorAll('.lauf').forEach((e,i)=>{e.firstElementChild.textContent=M[i];e.querySelector('.balken').style.width=s[i]/max*100+'%';e.querySelector('.num').textContent=s[i]});
   $('ende').hidden=!aus;
-  if(aus){const w=sieger(s),l=P.filter(i=>s[i]>=ENDE);
-    $('ende').innerHTML='<b>'+und(w.map(i=>M[i]))+(w.length>1?' gewinnen':' gewinnt')+' mit '+s[w[0]]+'</b>'+und(l.map(i=>M[i]))+(l.length>1?' haben':' hat')+' die 66 erreicht.'}
+  if(aus){const w=sieger(s),l=P.filter(i=>s[i]>=G.ziel);
+    $('ende').innerHTML='<b>'+und(w.map(i=>M[i]))+(w.length>1?' gewinnen':' gewinnt')+' mit '+s[w[0]]+'</b>'+und(l.map(i=>M[i]))+(l.length>1?' haben':' hat')+' die '+G.ziel+' erreicht.'}
+  else if(g&&gleich(g)){$('ende').hidden=false;$('ende').innerHTML='<b>Gleichstand mit '+Math.max(...s)+'</b>'+und(sieger(s).map(i=>M[i]))+' liegen gleichauf. Spielt noch eine Runde.'}
   $('form').hidden=aus&&edit<0||gast&&!gk;
   $('ftitel').textContent=edit<0?'Runde '+(r.length+1)+' eintragen':'Runde '+(edit+1)+' ändern';
   $('ok').textContent=edit<0?'Runde eintragen':'Änderung speichern';
@@ -212,7 +254,7 @@ function eintragen(v){
 P.forEach(i=>$('p'+i).oninput=e=>{const v=ziff(e.target.value);if(e.target.value!==v)e.target.value=v;if(edit>=0)return;entw[i]=v;sende({t:'tipp',i,v,k:key()})});
 $('form').onsubmit=e=>{e.preventDefault();
   const v=P.map(i=>$('p'+i).value.trim()),x=v.findIndex(t=>!/^\d+$/.test(t)),M=namen(games[aktiv()]);
-  if(x>=0){$('info').textContent='Bei '+M[x]+' fehlt eine Zahl. Ohne Hornochsen bitte 0 eintragen.';$('p'+x).focus();return}
+  if(x>=0){$('info').textContent='Bei '+M[x]+' fehlt eine Zahl. '+G.fehlt;$('p'+x).focus();return}
   $('info').textContent='';document.activeElement?.blur?.();
   if(gast)sende({t:'ok',v,k:gk});else eintragen(v.map(z));
 };
@@ -235,7 +277,7 @@ $('namen').onsubmit=e=>{e.preventDefault();const v=P.map(i=>rein($('n'+i).value)
 const RAUM='6nimmt-pb-',cfg=window.__peer||{};let peer=null,conns=new Map(),zuletzt=0,timer=0,offen=false,raum=null,wach=null,ende=false;
 const lade=src=>new Promise((j,n)=>{if(document.querySelector('script[src="'+src+'"]')?.dataset.da)return j();const e=document.createElement('script');e.src=src;e.onload=()=>{e.dataset.da=1;j()};e.onerror=()=>{e.remove();n(Error('laden'))};document.head.append(e)});
 const zufall=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
-const stand=()=>{const id=aktiv(),g=games[id];return {t:'stand',k:key(),at:g?zeit(g.at):0,namen:namen(g),runden:runden(g).map(p=>({p})),entw,n:conns.size+1}};
+const stand=()=>{const id=aktiv(),g=games[id];return {t:'stand',s:SP,k:key(),at:g?zeit(g.at):0,namen:namen(g),runden:runden(g).map(p=>({p})),entw,n:conns.size+1}};
 function sende(m,ausser){for(const c of conns.keys())if(c!==ausser&&c.open)try{c.send(m)}catch(e){}}
 function fern(i,v){entw[i]=v;if(edit>=0)return;const e=$('p'+i);e.value=v;e.classList.add('fern');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('fern'),900)}
 async function wachen(){try{if((raum||gast)&&!document.hidden)wach=await navigator.wakeLock?.request('screen')}catch(e){}}
@@ -269,12 +311,12 @@ async function oeffnen(){
   p.on('disconnected',()=>{if(p===peer&&!p.destroyed){offen=false;raumzeig();setTimeout(()=>{if(p===peer&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},2000)}});
   p.on('error',e=>{if(p===peer&&!['peer-unavailable','webrtc'].includes(e.type)&&!offen){trennen();raumzeig();spaeter(oeffnen,5000)}});
 }
-const merke=()=>{try{raum?localStorage.setItem(RK,JSON.stringify({raum,at:Date.now()})):localStorage.removeItem(RK)}catch(e){}};
+const merke=()=>{try{raum?localStorage.setItem(RK,JSON.stringify({raum,at:Date.now(),s:SP})):localStorage.removeItem(RK)}catch(e){}};
 $('auf').onclick=()=>{raum=zufall(5);merke();oeffnen();wachen()};
 $('zu').onclick=()=>{sende({t:'ende'});raum=null;merke();clearTimeout(timer);raumzeig();setTimeout(trennen,300);wach?.release?.().catch(()=>{})};
 $('teil').onclick=async()=>{const url=location.origin+location.pathname+'#'+raum,b=$('teil');
-  try{if(navigator.share)return await navigator.share({title:'6 nimmt Punkteblock',url});await navigator.clipboard.writeText(url);b.textContent='Link kopiert';setTimeout(()=>b.textContent='Link teilen',2000)}catch(e){if(e.name!=='AbortError')$('rstatus').textContent=url}};
-$('bei').onsubmit=e=>{e.preventDefault();const c=$('code').value.trim().toUpperCase();if(/^[A-Z2-9]{5}$/.test(c)){location.hash=c}else $('code').focus()};
+  try{if(navigator.share)return await navigator.share({title:G.titel+' Punkteblock',url});await navigator.clipboard.writeText(url);b.textContent='Link kopiert';setTimeout(()=>b.textContent='Link teilen',2000)}catch(e){if(e.name!=='AbortError')$('rstatus').textContent=url}};
+for(const[f,c]of[['bei','code'],['bei2','code2']])$(f).onsubmit=e=>{e.preventDefault();const v=$(c).value.trim().toUpperCase();if(/^[A-Z2-9]{5}$/.test(v))location.hash=v;else $(c).focus()};
 addEventListener('hashchange',()=>location.reload());
 
 function gstatus(t){$('gstatus').textContent=t;const b=document.createElement('button');b.type='button';b.className='still';b.textContent='Verlassen';b.onclick=()=>{trennen();location.hash=''};$('gstatus').append(b)}
@@ -290,7 +332,7 @@ async function beitreten(){
     c.on('data',m=>{if(p!==peer||!m)return;zuletzt=Date.now();
       if(m.t==='ende'){ende=true;trennen();zeig();gstatus('Die gemeinsame Runde wurde beendet.')}
       if(m.t==='tipp'&&m.k===gk&&P.includes(m.i))fern(m.i,ziff(m.v));
-      if(m.t==='stand'){const neu=gk!==String(m.k);verb=true;gk=String(m.k);N=vier(m.namen)||LEER;
+      if(m.t==='stand'){const neu=gk!==String(m.k),sp=Object.hasOwn(SPIELE,m.s)?m.s:'6nimmt';if(sp!==SP){SP=sp;G=SPIELE[SP];thema()}verb=true;gk=String(m.k);N=vier(m.namen)||LEER;
         games=Array.isArray(m.runden)&&m.runden.length?{g:{at:zeit(m.at),namen:N,runden:m.runden}}:{};
         P.forEach(i=>{if(neu||$('p'+i)!==document.activeElement)entw[i]=ziff(m.entw?.[i])});if(neu)$('info').textContent='';felder(neu);zeig();gstatus('Gemeinsame Runde '+code+', '+z(m.n)+' Handys dabei')}
     })});
@@ -299,11 +341,14 @@ setInterval(()=>{const t=Date.now();
   if(gast&&verb){sende({t:'ping'});if(t-zuletzt>14000)beitreten()}
   if(raum)for(const[c,l]of conns)if(t-l>20000){conns.delete(c);try{c.close()}catch(e){}raumzeig()}
 },4000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;wachen();
+document.addEventListener('visibilitychange',()=>{if(document.hidden||start)return;wachen();
   if(gast){if(!verb&&!ende)beitreten()}else{if(raum&&peer?.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(e){}zeig()}});
 
-if(gast){$('gem').hidden=true;document.querySelector('footer').hidden=true;$('gstatus').hidden=false;beitreten();wachen()}
-else{zeig();if(!N)fragen();const a=lies(RK,null);if(a&&/^[A-Z2-9]{5}$/.test(a.raum)&&Date.now()-a.at<432e5){raum=a.raum;oeffnen();wachen()}raumzeig()}
+if(start){
+  const a=lies(RK,null),frisch=a&&Date.now()-a.at<432e5;
+  for(const k in SPIELE){G=SPIELE[k];if(frisch&&(a.s||'6nimmt')===k)$('s-'+k).textContent='Gemeinsame Runde weiterspielen';else if(Object.values(lies(k+'-spiele',{})).some(g=>!fertig(g)))$('s-'+k).textContent='Offenes Spiel weiterspielen'}
+}else if(gast){$('gem').hidden=true;document.querySelector('footer').hidden=true;$('gstatus').hidden=false;beitreten();wachen()}
+else{zeig();if(!N)fragen();const a=lies(RK,null);if(a&&(a.s||'6nimmt')===SP&&/^[A-Z2-9]{5}$/.test(a.raum)&&Date.now()-a.at<432e5){raum=a.raum;oeffnen();wachen()}raumzeig()}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
