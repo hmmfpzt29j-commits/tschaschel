@@ -1,4 +1,4 @@
-const V='t-4655a4beb2',S='stimme-1',G=/(stimme\d\.txt|ort)/;
+const V='t-c2f9d676e8',S='stimme-1',G=/(stimme\d\.txt|ort)/;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png'].map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x.startsWith('t-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const holen=async(r,n)=>{const a=await fetch(r);if(a.ok||a.type==='opaque'){const c=await caches.open(n);c.put(r,a.clone()).catch(()=>{})}return a};
